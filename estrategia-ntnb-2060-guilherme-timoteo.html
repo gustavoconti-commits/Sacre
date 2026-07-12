@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guilherme Timóteo — Alocação do novo aporte</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --patrimonio:#0B3A2A;
+  --sacre:#14603C;
+  --salvia:#8AA593;
+  --dourado:#C2A14E;
+  --pergaminho:#F4EEE2;
+  --grafite:#2B2D28;
+  --nevoa:#DAD4C4;
+  /* Chart-only series: brand greens with chroma raised so lines/bars stay
+     distinguishable side by side; never used outside data visualizations. */
+  --chart-verde-a:#1D7A4C;
+  --chart-verde-b:#3E9E7A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;color:var(--grafite);background:#e9e6dd;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:920px;margin:0 auto;background:#fff}
+section{padding:68px 72px;border-bottom:1px solid var(--nevoa)}
+h1,h2,h3,h4,.wm,.eyebrow{font-family:'Titillium Web',sans-serif}
+.eyebrow{font-weight:600;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--dourado);margin-bottom:14px}
+h2{font-weight:300;font-size:32px;color:var(--patrimonio);line-height:1.15;margin-bottom:18px}
+h2 b{font-weight:700}
+p{margin-bottom:14px;font-size:15px;max-width:640px}
+.lead{font-size:17px;color:#4a4636;max-width:660px}
+strong{font-weight:600;color:var(--patrimonio)}
+.wm .l{font-weight:300}.wm .b{font-weight:700}
+ul.risks{margin:0;padding-left:0;list-style:none;max-width:640px}
+ul.risks li{font-size:15px;padding:10px 0 10px 26px;position:relative;border-top:1px solid var(--nevoa)}
+ul.risks li:first-child{border-top:none}
+ul.risks li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;background:var(--dourado)}
+
+/* ===== Cover ===== */
+.cover{background:var(--patrimonio);color:var(--pergaminho);padding:88px 72px 56px;border:none;display:flex;flex-direction:column;min-height:660px;justify-content:space-between}
+.cover .top{display:flex;flex-direction:column;gap:26px}
+.cover .eyebrow{color:var(--dourado)}
+.cover h1{font-weight:300;font-size:46px;line-height:1.12;color:var(--pergaminho);max-width:560px}
+.cover h1 b{font-weight:700}
+.cover .sub{font-size:16px;color:#D9DFD8;max-width:500px}
+.statrow{display:flex;gap:0;margin-top:8px;border-top:1px solid #234E3C;padding-top:22px}
+.statrow .stat{flex:1;padding-right:20px}
+.statrow .stat .k{font-family:'Titillium Web',sans-serif;font-weight:700;font-size:21px;color:var(--pergaminho)}
+.statrow .stat .l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--salvia);margin-top:4px}
+.cover .foot{display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:var(--salvia);border-top:1px solid #234E3C;padding-top:18px;margin-top:36px}
+.cover .foot .conf{letter-spacing:.18em;text-transform:uppercase;font-family:'Titillium Web',sans-serif;font-weight:600;color:var(--dourado)}
+
+/* ===== Cards / grid ===== */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--pergaminho);border:1px solid var(--nevoa);border-radius:12px;padding:22px}
+.card h4{font-family:'Titillium Web',sans-serif;font-weight:600;font-size:14px;color:var(--patrimonio);margin-bottom:6px}
+.card p{font-size:14px;margin:0;max-width:none}
+
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:13.5px;max-width:none}
+th{text-align:left;font-family:'Titillium Web',sans-serif;font-weight:600;color:var(--patrimonio);border-bottom:2px solid var(--nevoa);padding:9px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--nevoa);vertical-align:top}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hero td{background:#FBF6EA}
+.note{background:var(--pergaminho);border-left:3px solid var(--dourado);border-radius:0 8px 8px 0;padding:14px 20px;font-size:13px;color:#5a5546;max-width:none;margin:14px 0}
+
+/* ===== Charts ===== */
+.chartwrap{margin:26px 0 18px;background:var(--pergaminho);border:1px solid var(--nevoa);border-radius:14px;padding:26px 26px 18px}
+.chartwrap .chart-title{font-family:'Titillium Web',sans-serif;font-weight:600;font-size:14px;color:var(--patrimonio);margin-bottom:2px}
+.chartwrap .chart-sub{font-size:12.5px;color:#8a8474;margin-bottom:14px}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;font-family:'Titillium Web',sans-serif;font-size:12px;font-weight:600;color:var(--grafite)}
+.legend .item{display:flex;align-items:center;gap:7px}
+.legend .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.chart text{font-family:'Titillium Web',sans-serif}
+.chart .tick{fill:#8a8474;font-size:11px;font-weight:400}
+.chart .grid-line{stroke:#DAD4C4;stroke-width:1}
+.chart .axis-line{stroke:#c7c0ac;stroke-width:1}
+
+/* ===== Conclusion (dark bookend) ===== */
+.finale{background:var(--patrimonio);color:var(--pergaminho);border:none}
+.finale .eyebrow{color:var(--dourado)}
+.finale h2{color:var(--pergaminho)}
+.finale p{color:#D9DFD8;max-width:640px}
+.finale strong{color:var(--pergaminho)}
+.signature{margin-top:36px;padding-top:28px;border-top:1px solid #234E3C;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+.signature .wm{font-size:24px;color:var(--pergaminho)}
+.signature .role{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--salvia);margin-top:4px}
+.compliance{font-size:11.5px;color:#9BAFA3;max-width:320px;text-align:right;line-height:1.55}
+
+@media print{body{background:#fff}.page{max-width:none}section{page-break-inside:avoid}}
+@media(max-width:680px){
+  section,.cover{padding:40px 26px}
+  .grid2{grid-template-columns:1fr}
+  .cover h1{font-size:32px}
+  h2{font-size:25px}
+  .statrow{flex-direction:column;gap:14px}
+  .signature{flex-direction:column;align-items:flex-start}
+  .compliance{text-align:left}
+  table{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- CAPA -->
+<section class="cover">
+  <div class="top">
+    <svg width="120" viewBox="0 0 140 104" role="img" aria-label="Marca Ápice">
+      <polygon points="70,14 110,52 94,52 70,28 46,52 30,52" fill="#F4EEE2"/>
+      <polygon points="70,48 110,86 94,86 70,62 46,86 30,86" fill="#C2A14E"/>
+    </svg>
+    <div class="eyebrow">Estratégia personalizada · Guilherme Timóteo</div>
+    <h1>O seu novo aporte,<br><b>alocado para render mais.</b></h1>
+    <p class="sub">Você recebeu R$ 15.000 na conta. Este documento mostra como sua carteira está hoje, por que a NTN-B Principal 2060 é o destino mais eficiente para esse valor, e como fica sua posição depois da aplicação.</p>
+    <div class="statrow">
+      <div class="stat"><div class="k">R$ 15.000</div><div class="l">Aporte recebido</div></div>
+      <div class="stat"><div class="k">NTN-B Principal 2060</div><div class="l">Sugestão de alocação</div></div>
+      <div class="stat"><div class="k">IPCA + 6,62%</div><div class="l">Taxa indicativa a.a.</div></div>
+    </div>
+  </div>
+  <div class="foot">
+    <div>Preparado para <strong style="color:var(--pergaminho)">Guilherme Timóteo</strong><br>Gustavo Conti · Sacre Investimentos · 12 de julho de 2026</div>
+    <div class="conf">Confidencial</div>
+  </div>
+</section>
+
+<!-- 01 CARTEIRA HOJE -->
+<section>
+  <div class="eyebrow">01 · Panorama atual</div>
+  <h2>Sua carteira <b>hoje</b></h2>
+  <p class="lead">Antes de falar do novo aporte, um retrato rápido de onde você está: <strong>R$ 134.059,86</strong> distribuídos em sete posições, entre renda fixa, crédito privado, fundos imobiliários e uma estrutura de proteção cambial.</p>
+
+  <div class="chartwrap">
+    <div class="chart-title">Posições atuais por tamanho</div>
+    <div class="chart-sub">Saldo bruto de cada posição na conta</div>
+    <svg class="chart" viewBox="0 0 720 300" role="img" aria-label="Gráfico de barras horizontais mostrando o saldo bruto de cada uma das sete posições da carteira, da maior para a menor">
+      <g font-size="13" font-weight="600" fill="var(--grafite)">
+        <text x="215" y="34" text-anchor="end">BTG CDB Plus FIRF CrPr</text>
+        <text x="215" y="70" text-anchor="end">Tesouro Prefixado 2032</text>
+        <text x="215" y="106" text-anchor="end">SPX Renda II FII</text>
+        <text x="215" y="142" text-anchor="end">FII HGRU PAXREC</text>
+        <text x="215" y="178" text-anchor="end">BTG Quartzo (CRI)</text>
+        <text x="215" y="214" text-anchor="end">Smart Hedge (SPCX34)</text>
+        <text x="215" y="250" text-anchor="end">FIC Infra BTGCI</text>
+      </g>
+      <rect x="225" y="20" width="340" height="20" rx="4" fill="var(--sacre)"/>
+      <rect x="225" y="56" width="159.5" height="20" rx="4" fill="var(--sacre)"/>
+      <rect x="225" y="92" width="157.5" height="20" rx="4" fill="var(--sacre)"/>
+      <rect x="225" y="128" width="121.3" height="20" rx="4" fill="var(--sacre)"/>
+      <rect x="225" y="164" width="118.6" height="20" rx="4" fill="var(--sacre)"/>
+      <rect x="225" y="200" width="79.7" height="20" rx="4" fill="var(--sacre)"/>
+      <rect x="225" y="236" width="73.8" height="20" rx="4" fill="var(--sacre)"/>
+      <g font-size="12" fill="var(--grafite)">
+        <text x="573" y="34">R$ 43.404,87 · 32,4%</text>
+        <text x="392.5" y="70">R$ 20.350,51 · 15,2%</text>
+        <text x="390.5" y="106">R$ 20.096,00 · 15,0%</text>
+        <text x="354.3" y="142">R$ 15.478,80 · 11,5%</text>
+        <text x="351.6" y="178">R$ 15.136,86 · 11,3%</text>
+        <text x="312.7" y="214">R$ 10.167,82 · 7,6%</text>
+        <text x="306.8" y="250">R$ 9.425,00 · 7,0%</text>
+      </g>
+    </svg>
+  </div>
+
+  <table>
+    <tr><th>Ativo</th><th>Categoria</th><th>Saldo bruto</th><th>Referência</th></tr>
+    <tr><td>BTG CDB Plus FIRF CrPr</td><td>Renda fixa</td><td class="num">R$ 43.404,87</td><td>Resgate D+0 · rentabilidade do mês 0,48%</td></tr>
+    <tr><td>Tesouro Prefixado 2032 (LTN)</td><td>Renda fixa</td><td class="num">R$ 20.350,51</td><td>Prefixado 13,73% a.a. · vencimento 01/01/2032</td></tr>
+    <tr><td>SPX Renda II FII</td><td>Fundo imobiliário</td><td class="num">R$ 20.096,00</td><td>Resgate D+0 · rentabilidade do mês 0,24%</td></tr>
+    <tr><td>FII HGRU PAXREC (HGRU16)</td><td>Fundo imobiliário</td><td class="num">R$ 15.478,80</td><td>Cota a R$ 128,99 · posição estável no período</td></tr>
+    <tr><td>BTG Quartzo (CRI)</td><td>Crédito privado</td><td class="num">R$ 15.136,86</td><td>IPCA + 12,80% a.a. · vencimento 15/05/2041</td></tr>
+    <tr><td>Smart Hedge (SPCX34)</td><td>Estrutura / hedge cambial</td><td class="num">R$ 10.167,82</td><td>Data de fixing 22/06/2027</td></tr>
+    <tr><td>FIC Infra BTGCI (BDIF11)</td><td>Fundo de infraestrutura</td><td class="num">R$ 9.425,00</td><td>Cota a R$ 72,50 · -2,19% no período</td></tr>
+  </table>
+  <div class="note">Valores de saldo bruto, com base na última atualização disponível na conta. Cotações de ativos listados (BDIF11, HGRU16) oscilam diariamente.</div>
+</section>
+
+<!-- 02 A OPORTUNIDADE -->
+<section>
+  <div class="eyebrow">02 · Onde alocar os R$ 15.000</div>
+  <h2>Uma taxa menor <b>pode gerar um ganho maior</b></h2>
+  <p class="lead">É natural imaginar que a taxa mais alta seja sempre a escolha certa. Mas quando o objetivo é ganho de capital — e não carregar o título até o vencimento recebendo a taxa contratada — o que importa não é a taxa em si, e sim <strong>a sensibilidade do preço do título a mudanças nos juros reais</strong>.</p>
+
+  <div class="grid2" style="margin:20px 0">
+    <div class="card"><h4>Prazo do título</h4><p>Quanto mais longo o vencimento, maior a sensibilidade do preço ao movimento dos juros.</p></div>
+    <div class="card"><h4>Ausência de cupons</h4><p>Sem pagamentos semestrais, todo o fluxo se concentra no vencimento — o que aumenta a duração e a sensibilidade à taxa.</p></div>
+  </div>
+
+  <p>A NTN-B Principal 2060 reúne essas duas características em grau mais elevado do que as alternativas do mercado. Por isso, mesmo com a taxa de entrada mais baixa das três opções abaixo, ela tende a apresentar a maior valorização percentual caso os juros reais recuem.</p>
+
+  <table>
+    <tr><th>Título</th><th>Taxa indicativa</th><th>Cupom semestral</th><th>Leitura</th></tr>
+    <tr><td>NTN-B Principal 2050</td><td>IPCA + 7,27%</td><td>Não</td><td>Boa alternativa, mas prazo menor gera menor sensibilidade que a 2060.</td></tr>
+    <tr><td>NTN-B 2060 com cupom</td><td>IPCA + 7,44%</td><td>Sim</td><td>Taxa maior, mas o fluxo semestral reduz a duração e a eficiência para marcação a mercado.</td></tr>
+    <tr class="hero"><td><strong>NTN-B Principal 2060</strong></td><td><strong>IPCA + 6,62%</strong></td><td>Não</td><td><strong>Maior duração e ausência de cupom: melhor aderência à estratégia de ganho de capital.</strong></td></tr>
+  </table>
+
+  <div class="chartwrap">
+    <div class="chart-title">Sensibilidade estimada à queda dos juros reais</div>
+    <div class="chart-sub">Valorização percentual projetada, por título, em cada cenário de fechamento da curva</div>
+    <svg class="chart" viewBox="0 0 720 330" role="img" aria-label="Gráfico de linhas comparando a valorização estimada dos três títulos conforme os juros reais recuam">
+      <line class="grid-line" x1="50" y1="264" x2="620" y2="264"/>
+      <line class="grid-line" x1="50" y1="184" x2="620" y2="184"/>
+      <line class="grid-line" x1="50" y1="104" x2="620" y2="104"/>
+      <line class="grid-line" x1="50" y1="24" x2="620" y2="24"/>
+      <text class="tick" x="44" y="268" text-anchor="end">0%</text>
+      <text class="tick" x="44" y="188" text-anchor="end">10%</text>
+      <text class="tick" x="44" y="108" text-anchor="end">20%</text>
+      <text class="tick" x="44" y="28" text-anchor="end">30%</text>
+      <line class="axis-line" x1="50" y1="264" x2="50" y2="24"/>
+
+      <polyline points="50,264 240,226 430,188 620,112" fill="none" stroke="var(--chart-verde-a)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="50,264 240,228 430,192 620,120" fill="none" stroke="var(--chart-verde-b)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="var(--chart-verde-a)">
+        <circle cx="50" cy="264" r="4"/><circle cx="240" cy="226" r="4"/><circle cx="430" cy="188" r="4"/><circle cx="620" cy="112" r="4"/>
+      </g>
+      <g fill="var(--chart-verde-b)">
+        <circle cx="240" cy="228" r="4"/><circle cx="430" cy="192" r="4"/><circle cx="620" cy="120" r="4"/>
+      </g>
+
+      <polyline points="50,264 240,210 430,156 620,48" fill="none" stroke="var(--dourado)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="var(--dourado)">
+        <circle cx="50" cy="264" r="5"/><circle cx="240" cy="210" r="5"/><circle cx="430" cy="156" r="5"/><circle cx="620" cy="48" r="5"/>
+      </g>
+      <circle cx="620" cy="48" r="5" fill="none" stroke="var(--pergaminho)" stroke-width="2"/>
+
+      <text x="632" y="38" font-size="13" font-weight="700" fill="var(--patrimonio)">+27,0%</text>
+      <text x="632" y="54" font-size="10.5" font-weight="400" fill="#8a8474">NTN-B Principal 2060</text>
+
+      <text class="tick" x="50" y="292" text-anchor="middle">0 p.p.</text>
+      <text class="tick" x="240" y="292" text-anchor="middle">-0,25 p.p.</text>
+      <text class="tick" x="430" y="292" text-anchor="middle">-0,50 p.p.</text>
+      <text class="tick" x="620" y="292" text-anchor="middle">-1,00 p.p.</text>
+      <text class="tick" x="335" y="316" text-anchor="middle" font-size="11" fill="#8a8474">Variação dos juros reais</text>
+    </svg>
+    <div class="legend">
+      <div class="item"><span class="dot" style="background:var(--dourado)"></span>NTN-B Principal 2060 (recomendada)</div>
+      <div class="item"><span class="dot" style="background:var(--chart-verde-a)"></span>NTN-B Principal 2050</div>
+      <div class="item"><span class="dot" style="background:var(--chart-verde-b)"></span>NTN-B 2060 com cupom</div>
+    </div>
+  </div>
+  <p>Em resumo: a combinação de prazo mais longo e ausência de cupom é o que torna a <strong>2060 Principal a mais eficiente para quem busca ganho de capital</strong>, mesmo com a taxa de entrada mais baixa entre as três.</p>
+</section>
+
+<!-- 03 CARTEIRA DEPOIS -->
+<section>
+  <div class="eyebrow">03 · Depois do aporte</div>
+  <h2>Como fica sua carteira <b>com a NTN-B Principal 2060</b></h2>
+  <p class="lead">O aporte de R$ 15.000 não sai de nenhuma posição atual — ele soma R$ 15.000 novos à carteira, hoje com <strong>0% de exposição</strong> a títulos indexados à inflação de longuíssimo prazo.</p>
+
+  <div class="chartwrap">
+    <div class="chart-title">Composição da carteira · antes e depois</div>
+    <div class="chart-sub">Participação de cada bloco no total investido</div>
+    <svg class="chart" viewBox="0 0 720 250" role="img" aria-label="Duas barras empilhadas de 100% comparando a composição da carteira antes e depois do aporte de R$ 15.000 na NTN-B Principal 2060">
+      <line class="grid-line" x1="210" y1="40" x2="210" y2="170"/>
+      <line class="grid-line" x1="360" y1="40" x2="360" y2="170"/>
+      <line class="grid-line" x1="510" y1="40" x2="510" y2="170"/>
+      <g class="tick" text-anchor="middle">
+        <text x="60" y="34">0%</text>
+        <text x="210" y="34">25%</text>
+        <text x="360" y="34">50%</text>
+        <text x="510" y="34">75%</text>
+        <text x="660" y="34">100%</text>
+      </g>
+
+      <text x="60" y="52" font-size="12.5" font-weight="600" fill="var(--patrimonio)">Antes do aporte · R$ 134.059,86</text>
+      <rect x="60" y="58" width="600" height="28" rx="4" fill="var(--sacre)"/>
+      <text x="360" y="76" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--pergaminho)">Carteira atual · 100%</text>
+
+      <text x="60" y="132" font-size="12.5" font-weight="600" fill="var(--patrimonio)">Depois do aporte · R$ 149.059,86</text>
+      <rect x="60" y="138" width="538.6" height="28" rx="4" fill="var(--sacre)"/>
+      <rect x="600.6" y="138" width="59.4" height="28" rx="4" fill="var(--dourado)"/>
+      <text x="329.3" y="156" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--pergaminho)">Carteira atual · 89,9%</text>
+
+      <line x1="630" y1="166" x2="630" y2="184" stroke="#8a8474" stroke-width="1"/>
+      <text x="660" y="200" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--patrimonio)">NTN-B Principal 2060</text>
+      <text x="660" y="216" text-anchor="end" font-size="12" fill="#8a8474">R$ 15.000 novos · 10,1% da carteira</text>
+    </svg>
+  </div>
+  <p>Na prática, o aporte funciona como <strong>diversificação, não substituição</strong>: nenhuma posição atual é movimentada, e a carteira passa a ter uma fatia indexada à inflação de prazo muito longo — um perfil de risco e retorno que hoje não existe nela.</p>
+</section>
+
+<!-- 04 PROJEÇÃO -->
+<section>
+  <div class="eyebrow">04 · Projeção de ganho (marcação a mercado)</div>
+  <h2>O que pode acontecer <b>com os seus R$ 15.000</b></h2>
+  <p class="lead">A tabela e o gráfico abaixo ilustram o comportamento estimado do seu aporte em diferentes cenários de queda dos juros reais.</p>
+
+  <div class="chartwrap">
+    <div class="chart-title">Valor estimado do aporte · NTN-B Principal 2060</div>
+    <div class="chart-sub">R$ 15.000 aplicados, por cenário de fechamento da curva de juros reais</div>
+    <svg class="chart" viewBox="0 0 720 300" role="img" aria-label="Gráfico de barras mostrando o valor estimado de R$ 15.000 na NTN-B Principal 2060 em quatro cenários">
+      <line class="grid-line" x1="50" y1="250" x2="660" y2="250"/>
+      <line class="grid-line" x1="50" y1="195" x2="660" y2="195"/>
+      <line class="grid-line" x1="50" y1="140" x2="660" y2="140"/>
+      <line class="grid-line" x1="50" y1="85" x2="660" y2="85"/>
+      <line class="grid-line" x1="50" y1="30" x2="660" y2="30"/>
+      <text class="tick" x="44" y="254" text-anchor="end">R$ 0</text>
+      <text class="tick" x="44" y="199" text-anchor="end">5 mil</text>
+      <text class="tick" x="44" y="144" text-anchor="end">10 mil</text>
+      <text class="tick" x="44" y="89" text-anchor="end">15 mil</text>
+      <text class="tick" x="44" y="34" text-anchor="end">20 mil</text>
+      <line class="axis-line" x1="50" y1="250" x2="660" y2="250"/>
+
+      <rect x="124" y="85" width="22" height="165" rx="4" fill="var(--dourado)"/>
+      <text x="135" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--patrimonio)">R$ 15.000</text>
+      <text x="135" y="269" text-anchor="middle" font-size="11" fill="#8a8474">Cenário base</text>
+      <text x="135" y="283" text-anchor="middle" font-size="10.5" fill="#8a8474">0,00 p.p.</text>
+
+      <rect x="274" y="73.9" width="22" height="176.1" rx="4" fill="var(--dourado)"/>
+      <text x="285" y="62.9" text-anchor="middle" font-size="13" font-weight="700" fill="var(--patrimonio)">R$ 16.012,50</text>
+      <text x="285" y="269" text-anchor="middle" font-size="11" fill="#8a8474">Fechamento moderado</text>
+      <text x="285" y="283" text-anchor="middle" font-size="10.5" fill="#8a8474">-0,25 p.p. · +6,75%</text>
+
+      <rect x="424" y="62.7" width="22" height="187.3" rx="4" fill="var(--dourado)"/>
+      <text x="435" y="51.7" text-anchor="middle" font-size="13" font-weight="700" fill="var(--patrimonio)">R$ 17.025,00</text>
+      <text x="435" y="269" text-anchor="middle" font-size="11" fill="#8a8474">Fechamento relevante</text>
+      <text x="435" y="283" text-anchor="middle" font-size="10.5" fill="#8a8474">-0,50 p.p. · +13,50%</text>
+
+      <rect x="574" y="40.5" width="22" height="209.5" rx="4" fill="var(--dourado)"/>
+      <text x="585" y="29.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--patrimonio)">R$ 19.050,00</text>
+      <text x="585" y="269" text-anchor="middle" font-size="11" fill="#8a8474">Fechamento forte</text>
+      <text x="585" y="283" text-anchor="middle" font-size="10.5" fill="#8a8474">-1,00 p.p. · +27,00%</text>
+    </svg>
+  </div>
+  <div class="note">Estimativas ilustrativas, calculadas como duration × variação dos juros reais, com base na sensibilidade típica de um título longo indexado à inflação. Os valores efetivos dependem das condições de mercado no momento da entrada e da saída, e devem ser confirmados com a mesa/plataforma antes da formalização da operação.</div>
+</section>
+
+<!-- 05 RISCOS -->
+<section>
+  <div class="eyebrow">05 · O outro lado da mesma sensibilidade</div>
+  <h2>Riscos a <b>considerar</b></h2>
+  <p class="lead">Para que sua decisão seja bem informada, vale destacar o outro lado da mesma característica que gera o potencial de ganho.</p>
+  <ul class="risks">
+    <li>Se os juros reais subirem em vez de cair, o preço do título pode recuar de forma proporcionalmente maior do que em títulos mais curtos ou com cupom — o mesmo mecanismo que amplia o ganho também amplia a perda potencial no curto prazo.</li>
+    <li>Essa oscilação só representa perda efetiva se houver necessidade de venda antes do vencimento. Carregado até 2060, o título paga IPCA + 6,62% ao ano, independentemente da marcação a mercado no meio do caminho.</li>
+    <li>Por não pagar cupons, o título não gera renda periódica — todo o retorno é recebido apenas no resgate ou em uma eventual venda antecipada.</li>
+  </ul>
+  <p style="margin-top:16px">Esses pontos não invalidam a tese, mas fazem parte de uma apresentação equilibrada da estratégia.</p>
+</section>
+
+<!-- 06 CONCLUSÃO -->
+<section class="finale">
+  <div class="eyebrow">06 · Recomendação</div>
+  <h2>Um bom destino <b>para os seus R$ 15.000</b></h2>
+  <p>Guilherme, sua carteira hoje está bem distribuída entre renda fixa, crédito privado e fundos imobiliários — mas não tem nenhuma exposição a títulos públicos indexados à inflação de prazo muito longo. O novo aporte é uma oportunidade de somar essa camada, sem mexer em nenhuma posição existente.</p>
+  <p><strong style="color:var(--pergaminho)">A NTN-B Principal 2060 é, na nossa leitura, a alternativa mais aderente a esse objetivo — pela combinação de prazo mais longo e ausência de cupons, e não pela maior taxa isolada.</strong> Qualquer dúvida, estou à disposição para conversarmos antes da formalização da operação.</p>
+
+  <div class="signature">
+    <div>
+      <div class="wm"><span class="l">Gustavo</span><span class="b">Conti</span></div>
+      <div class="role">Assessor de investimentos · INR</div>
+    </div>
+    <div class="compliance">Assessor de investimentos vinculado ao BTG Pactual. Material de caráter informativo e analítico — as projeções apresentadas são estimativas e não constituem garantia de rentabilidade futura. Rentabilidade passada não garante rentabilidade futura.</div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
