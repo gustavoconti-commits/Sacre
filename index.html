@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso de Investimentos para Iniciantes | Gustavo Conti</title>
+<meta name="description" content="Aprenda a investir do zero, sem complicação. Curso para quem nunca investiu, direto ao ponto, sem economês e sem promessas de ganho fácil.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Investindo do Zero | Curso para quem nunca investiu">
+<meta property="og:description" content="Aprenda a investir do zero, sem complicação. Sem economês, sem promessa de rentabilidade — só o passo a passo que faltava.">
+<meta property="og:image" content="[SUBSTITUIR: URL da imagem de compartilhamento 1200x630px]">
+<meta property="og:locale" content="pt_BR">
+
+<!-- TikTok Pixel (placeholder) -->
+<!--
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<e.methods.length;n++)ttq.setAndDefer(e,e.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+  ttq.load('[SUBSTITUIR: TIKTOK_PIXEL_ID]');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+-->
+
+<!-- Meta Pixel (placeholder) -->
+<!--
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '[SUBSTITUIR: META_PIXEL_ID]');
+fbq('track', 'PageView');
+</script>
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --patrimonio:#0B3A2A;
+    --sacre:#14603C;
+    --salvia:#8AA593;
+    --dourado:#C2A14E;
+    --dourado-escuro:#a3873f;
+    --pergaminho:#F4EEE2;
+    --grafite:#2B2D28;
+    --nevoa:#DAD4C4;
+
+    --display: 'Titillium Web', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--grafite);
+    background:var(--pergaminho);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  section{ padding:72px 0; position:relative; }
+  @media (min-width:768px){ section{ padding:104px 0; } }
+
+  .bg-dark{ background:var(--patrimonio); color:var(--pergaminho); }
+  .bg-light{ background:var(--pergaminho); color:var(--grafite); }
+  .bg-white{ background:#fff; color:var(--grafite); }
+
+  .eyebrow{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--dourado);
+    margin:0 0 14px;
+  }
+
+  h1,h2,h3{
+    font-family:var(--display);
+    margin:0;
+    line-height:1.12;
+  }
+  h1{ font-size:clamp(2.1rem, 5.4vw, 3.4rem); }
+  h2{ font-size:clamp(1.7rem, 4vw, 2.5rem); }
+  h3{ font-size:1.25rem; font-weight:700; }
+
+  .light{ font-weight:300; }
+  .bold{ font-weight:700; }
+
+  .rule{
+    width:64px;
+    height:2px;
+    background:var(--dourado);
+    border:none;
+    margin:22px 0 26px;
+  }
+  .rule--center{ margin-left:auto; margin-right:auto; }
+
+  p{ font-size:1.05rem; line-height:1.65; margin:0 0 1em; }
+  .lede{ font-size:1.15rem; line-height:1.6; max-width:560px; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-family:var(--body);
+    font-weight:600;
+    font-size:1.05rem;
+    text-decoration:none;
+    padding:18px 34px;
+    border-radius:6px;
+    background:var(--dourado);
+    color:var(--grafite);
+    border:none;
+    cursor:pointer;
+    transition:background .18s ease, transform .18s ease;
+  }
+  .btn:hover{ background:var(--dourado-escuro); transform:translateY(-1px); }
+  .btn:focus-visible{ outline:3px solid var(--pergaminho); outline-offset:3px; }
+  .btn--big{ font-size:1.2rem; padding:22px 44px; width:100%; }
+  @media (min-width:520px){ .btn--big{ width:auto; } }
+
+  .cta-row{ margin-top:34px; }
+  .microcopy{ font-size:0.85rem; color:var(--salvia); margin-top:14px; }
+  .bg-light .microcopy, .bg-white .microcopy{ color:var(--grafite); opacity:0.65; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--patrimonio);
+    color:var(--pergaminho);
+    padding-top:56px;
+    padding-bottom:64px;
+    overflow:hidden;
+  }
+  .hero-trail{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; z-index:1; }
+  .hero .rule{ background:var(--dourado); }
+  .hero-social{
+    margin-top:44px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:0.9rem;
+    color:var(--salvia);
+  }
+  .hero-social strong{ color:var(--pergaminho); font-family:var(--display); font-size:1.1rem; }
+
+  /* ---------- DOR ---------- */
+  .dor-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:16px;
+    max-width:680px;
+  }
+  .dor-list li{
+    background:#fff;
+    border:1px solid var(--nevoa);
+    border-left:3px solid var(--dourado);
+    padding:18px 22px;
+    border-radius:4px;
+    font-size:1.02rem;
+    line-height:1.55;
+  }
+
+  /* ---------- TRANSFORMACAO ---------- */
+  .antes-depois{
+    display:grid;
+    gap:20px;
+    margin-top:10px;
+  }
+  @media (min-width:720px){ .antes-depois{ grid-template-columns:1fr 1fr; gap:28px; } }
+  .ad-col{
+    padding:28px 26px;
+    border-radius:6px;
+  }
+  .ad-col--antes{ background:#fff; border:1px solid var(--nevoa); }
+  .ad-col--depois{ background:var(--sacre); color:var(--pergaminho); }
+  .ad-col h3{ margin-bottom:16px; }
+  .ad-col--antes h3{ color:var(--grafite); }
+  .ad-col--depois h3{ color:var(--pergaminho); }
+  .ad-col ul{ margin:0; padding:0; list-style:none; display:grid; gap:12px; }
+  .ad-col li{ padding-left:20px; position:relative; font-size:0.98rem; line-height:1.55; }
+  .ad-col--antes li::before{ content:"–"; position:absolute; left:0; color:var(--salvia); }
+  .ad-col--depois li::before{ content:"+"; position:absolute; left:0; color:var(--dourado); font-weight:700; }
+
+  /* ---------- MODULOS ---------- */
+  .modulos-grid{
+    display:grid;
+    gap:18px;
+    margin-top:12px;
+  }
+  @media (min-width:640px){ .modulos-grid{ grid-template-columns:1fr 1fr; } }
+  .modulo-card{
+    background:#fff;
+    border:1px solid var(--nevoa);
+    border-radius:6px;
+    padding:26px;
+  }
+  .modulo-num{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:1.6rem;
+    color:var(--dourado);
+    display:block;
+    margin-bottom:10px;
+  }
+  .modulo-card h3{ margin-bottom:8px; font-size:1.08rem; }
+  .modulo-card p{ font-size:0.94rem; margin:0; color:var(--grafite); opacity:0.85; }
+
+  /* ---------- INSTRUTOR ---------- */
+  .instrutor{
+    display:grid;
+    gap:36px;
+    align-items:center;
+  }
+  @media (min-width:760px){ .instrutor{ grid-template-columns:280px 1fr; } }
+  .instrutor-foto{
+    width:100%;
+    max-width:280px;
+    aspect-ratio:1/1;
+    border-radius:8px;
+    background:var(--sacre);
+    border:2px solid var(--dourado);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--salvia);
+    font-size:0.85rem;
+    text-align:center;
+    padding:20px;
+    overflow:hidden;
+  }
+  .instrutor-foto img{ width:100%; height:100%; object-fit:cover; }
+  .instrutor-cred{
+    font-size:0.92rem;
+    color:var(--salvia);
+    margin-top:6px;
+    line-height:1.5;
+  }
+
+  /* ---------- DEPOIMENTOS ---------- */
+  .depoimentos-grid{
+    display:grid;
+    gap:18px;
+    margin-top:12px;
+  }
+  @media (min-width:640px){ .depoimentos-grid{ grid-template-columns:repeat(3,1fr); } }
+  .depoimento-card{
+    background:#fff;
+    border:1px solid var(--nevoa);
+    border-radius:6px;
+    padding:26px;
+  }
+  .depoimento-card p{ font-size:0.96rem; font-style:italic; margin-bottom:16px; }
+  .depoimento-autor{ font-size:0.85rem; font-weight:600; color:var(--sacre); }
+
+  /* ---------- OFERTA ---------- */
+  .oferta{
+    background:var(--patrimonio);
+    color:var(--pergaminho);
+    text-align:center;
+    overflow:hidden;
+  }
+  .oferta-box{
+    max-width:560px;
+    margin:0 auto;
+    position:relative;
+    z-index:1;
+  }
+  .oferta .rule{ margin-left:auto; margin-right:auto; }
+  .preco-linha{
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    gap:12px;
+    margin:22px 0 6px;
+    flex-wrap:wrap;
+  }
+  .preco-de{
+    font-size:1.1rem;
+    color:var(--salvia);
+    text-decoration:line-through;
+  }
+  .preco-por{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:2.6rem;
+    color:var(--dourado);
+  }
+  .garantia{
+    margin-top:28px;
+    font-size:0.9rem;
+    color:var(--salvia);
+    border-top:1px solid rgba(138,165,147,0.3);
+    padding-top:20px;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{ margin-top:20px; max-width:720px; }
+  .faq-item{
+    border-bottom:1px solid var(--nevoa);
+  }
+  .faq-item:first-child{ border-top:1px solid var(--nevoa); }
+  .faq-q{
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    padding:20px 0;
+    font-family:var(--body);
+    font-weight:600;
+    font-size:1rem;
+    color:var(--grafite);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    cursor:pointer;
+  }
+  .faq-q:focus-visible{ outline:2px solid var(--sacre); outline-offset:4px; }
+  .faq-icon{
+    font-family:var(--display);
+    color:var(--dourado);
+    font-size:1.3rem;
+    flex-shrink:0;
+    transition:transform .2s ease;
+  }
+  .faq-item[data-open="true"] .faq-icon{ transform:rotate(45deg); }
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+  }
+  .faq-a p{ padding-bottom:20px; font-size:0.98rem; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--grafite);
+    color:var(--nevoa);
+    padding:48px 0 28px;
+    font-size:0.85rem;
+    line-height:1.6;
+  }
+  footer .rule{ background:var(--dourado); margin-top:0; margin-bottom:20px; }
+  footer p{ margin:0 0 14px; opacity:0.85; }
+  footer .disclaimer{ opacity:0.65; font-size:0.78rem; }
+  footer .assinatura{ color:var(--pergaminho); font-weight:600; opacity:1; }
+
+  /* ---------- CTA STICKY (mobile) ---------- */
+  .sticky-cta{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    z-index:40;
+    background:var(--patrimonio);
+    padding:12px 16px;
+    padding-bottom:calc(12px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 18px rgba(0,0,0,0.18);
+    transform:translateY(100%);
+    transition:transform .25s ease;
+  }
+  .sticky-cta.is-visible{ transform:translateY(0); }
+  .sticky-cta .btn{ width:100%; }
+  @media (min-width:900px){ .sticky-cta{ display:none; } }
+
+  /* ---------- COOKIE ---------- */
+  .cookie-bar{
+    position:fixed;
+    left:16px; right:16px; top:16px;
+    max-width:520px;
+    margin:0 auto;
+    background:var(--grafite);
+    color:var(--nevoa);
+    border-radius:8px;
+    padding:18px 20px;
+    font-size:0.82rem;
+    line-height:1.5;
+    box-shadow:0 8px 24px rgba(0,0,0,0.25);
+    z-index:50;
+    display:none;
+    gap:14px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .cookie-bar.is-visible{ display:flex; }
+  .cookie-bar button{
+    background:var(--dourado);
+    color:var(--grafite);
+    border:none;
+    padding:8px 16px;
+    border-radius:4px;
+    font-weight:600;
+    font-size:0.82rem;
+    cursor:pointer;
+    font-family:var(--body);
+  }
+  .cookie-bar span{ flex:1; min-width:200px; }
+
+  .visually-hidden{
+    position:absolute;
+    width:1px; height:1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <svg class="hero-trail" viewBox="0 0 1080 640" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M -20 560 C 180 560, 220 420, 340 400 C 480 376, 520 260, 660 220 C 780 186, 840 120, 1100 60"
+      fill="none" stroke="#C2A14E" stroke-width="2" stroke-linecap="round" opacity="0.9" id="trailPath"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Curso para quem nunca investiu</p>
+    <h1><span class="light">Você não precisa ser rico pra começar a investir.</span><br><span class="bold">Precisa começar do jeito certo.</span></h1>
+    <hr class="rule">
+    <p class="lede">Um curso feito para quem parte do absoluto zero: sem economês, sem fórmula mágica, sem prometer ficar rico rápido. Só o passo a passo que faltava pra você dar o primeiro passo com confiança.</p>
+    <div class="cta-row">
+      <a href="#oferta" class="btn btn--big" data-cta="hero">Quero começar agora</a>
+      <p class="microcopy">Acesso imediato depois da confirmação do pagamento.</p>
+    </div>
+    <div class="hero-social">
+      <strong>[SUBSTITUIR: nº]</strong>
+      <span>pessoas já aprenderam a dar o primeiro passo com o conteúdo do Gustavo no TikTok e Instagram</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= DOR / IDENTIFICAÇÃO ================= -->
+<section class="bg-light">
+  <div class="wrap">
+    <p class="eyebrow">Antes de qualquer coisa</p>
+    <h2><span class="light">Se alguma dessas frases</span> <span class="bold">já passou pela sua cabeça...</span></h2>
+    <hr class="rule">
+    <ul class="dor-list">
+      <li>"Acho que preciso ter muito dinheiro guardado antes de começar a investir."</li>
+      <li>"Isso parece coisa pra economista, não pra mim."</li>
+      <li>"Tenho medo de perder tudo porque não entendo nada disso."</li>
+      <li>"Não sei nem por onde começar — e tenho vergonha de perguntar."</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= TRANSFORMAÇÃO ================= -->
+<section class="bg-white">
+  <div class="wrap">
+    <p class="eyebrow">O que muda</p>
+    <h2><span class="light">Do "não sei por onde começar"</span><br><span class="bold">para "eu sei exatamente o meu próximo passo".</span></h2>
+    <hr class="rule">
+    <p class="lede">Sem promessa de rentabilidade. Sem fórmula de enriquecimento. Só clareza sobre o que fazer com o dinheiro que você já tem — e confiança pra continuar depois do curso.</p>
+    <div class="antes-depois">
+      <div class="ad-col ad-col--antes">
+        <h3>Antes</h3>
+        <ul>
+          <li>Dinheiro parado na conta ou na poupança, sem saber se está certo</li>
+          <li>Medo de tomar a decisão errada e "perder tudo"</li>
+          <li>Termos como CDB, Tesouro e renda variável parecem outro idioma</li>
+          <li>Vontade de começar, mas nenhum plano de fato</li>
+        </ul>
+      </div>
+      <div class="ad-col ad-col--depois">
+        <h3>Depois</h3>
+        <ul>
+          <li>Sabe onde colocar sua reserva de emergência e por quê</li>
+          <li>Entende o básico de renda fixa e renda variável, sem economês</li>
+          <li>Tem um plano simples pra seus objetivos de curto e longo prazo</li>
+          <li>Consegue continuar aprendendo sozinho depois do curso</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTEÚDO PROGRAMÁTICO ================= -->
+<section class="bg-light">
+  <div class="wrap">
+    <p class="eyebrow">Conteúdo do curso</p>
+    <h2><span class="bold">[SUBSTITUIR: Nome oficial do curso]</span></h2>
+    <hr class="rule">
+    <p class="lede">Módulos curtos, na ordem em que você realmente precisa aprender — nada de teoria solta antes da prática.</p>
+    <div class="modulos-grid">
+      <div class="modulo-card">
+        <span class="modulo-num">01</span>
+        <h3>Por que você trava na hora de investir</h3>
+        <p>Entenda o que te impede de começar hoje — e por que isso não é falta de inteligência.</p>
+      </div>
+      <div class="modulo-card">
+        <span class="modulo-num">02</span>
+        <h3>O básico que ninguém te explicou</h3>
+        <p>Renda fixa e renda variável, sem jargão: o que são e onde cada uma entra na sua vida.</p>
+      </div>
+      <div class="modulo-card">
+        <span class="modulo-num">03</span>
+        <h3>Sua reserva de emergência primeiro</h3>
+        <p>Como montar a base antes de qualquer outro investimento — e quanto realmente guardar.</p>
+      </div>
+      <div class="modulo-card">
+        <span class="modulo-num">04</span>
+        <h3>Primeiros passos práticos</h3>
+        <p>Abrindo e organizando suas contas de investimento sem travar em burocracia.</p>
+      </div>
+      <div class="modulo-card">
+        <span class="modulo-num">05</span>
+        <h3>Definindo seus objetivos</h3>
+        <p>Curto, médio e longo prazo: como pensar seu dinheiro sem se perder no caminho.</p>
+      </div>
+      <div class="modulo-card">
+        <span class="modulo-num">06</span>
+        <h3>Erros mais comuns de quem começa</h3>
+        <p>As armadilhas que fazem gente boa desistir no primeiro mês — e como evitá-las.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE O INSTRUTOR ================= -->
+<section class="bg-dark">
+  <div class="wrap">
+    <p class="eyebrow">Quem vai te ensinar</p>
+    <div class="instrutor">
+      <div class="instrutor-foto">
+        <!-- [SUBSTITUIR: trocar por <img src="URL da foto" alt="Gustavo Conti" loading="lazy"> quando a foto estiver disponível] -->
+        <span>[SUBSTITUIR: foto do instrutor]</span>
+      </div>
+      <div>
+        <h2><span class="light">Gustavo</span> <span class="bold">Conti</span></h2>
+        <hr class="rule">
+        <p>Depois de anos ajudando clientes a organizar o próprio dinheiro, percebi que a maior barreira nunca foi falta de inteligência — era falta de alguém explicando as coisas de um jeito simples, sem pressa e sem economês.</p>
+        <p>Esse curso é isso: o começo que eu queria ter tido quando comecei.</p>
+        <p class="instrutor-cred">Assessor de Investimentos vinculado ao BTG Pactual (Sacre Investimentos).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEPOIMENTOS ================= -->
+<section class="bg-light">
+  <div class="wrap">
+    <p class="eyebrow">Quem já começou</p>
+    <h2><span class="light">Gente como você,</span> <span class="bold">no começo da jornada.</span></h2>
+    <hr class="rule">
+    <div class="depoimentos-grid">
+      <div class="depoimento-card">
+        <p>"[SUBSTITUIR: depoimento real de aluno/aluna 1]"</p>
+        <div class="depoimento-autor">[SUBSTITUIR: Nome, cidade]</div>
+      </div>
+      <div class="depoimento-card">
+        <p>"[SUBSTITUIR: depoimento real de aluno/aluna 2]"</p>
+        <div class="depoimento-autor">[SUBSTITUIR: Nome, cidade]</div>
+      </div>
+      <div class="depoimento-card">
+        <p>"[SUBSTITUIR: depoimento real de aluno/aluna 3]"</p>
+        <div class="depoimento-autor">[SUBSTITUIR: Nome, cidade]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OFERTA / CHECKOUT ================= -->
+<section class="oferta" id="oferta">
+  <svg class="hero-trail" viewBox="0 0 1080 320" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="opacity:0.35;">
+    <path d="M -20 60 C 200 90, 260 190, 420 210 C 580 230, 640 130, 820 100 C 920 84, 980 120, 1100 90"
+      fill="none" stroke="#C2A14E" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap oferta-box">
+    <p class="eyebrow">Matrícula</p>
+    <h2><span class="light">Comece hoje,</span> <span class="bold">do seu jeito, no seu tempo.</span></h2>
+    <hr class="rule">
+    <p>Acesso completo ao curso, direto no seu celular, pra assistir quando e onde quiser.</p>
+    <div class="preco-linha">
+      <span class="preco-de">[SUBSTITUIR: de R$ 000]</span>
+      <span class="preco-por">[SUBSTITUIR: R$ 000]</span>
+    </div>
+    <p class="microcopy" style="margin-bottom:24px;">[SUBSTITUIR: condição de pagamento, ex. 12x no cartão]</p>
+    <a href="[SUBSTITUIR: HOTMART_CHECKOUT_URL]" target="_blank" rel="noopener" class="btn btn--big" data-cta="oferta">Quero começar agora</a>
+    <p class="garantia">Garantia de 7 dias: se não for pra você, é só pedir reembolso — sem enrolação.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="bg-light">
+  <div class="wrap">
+    <p class="eyebrow">Perguntas frequentes</p>
+    <h2><span class="bold">Antes de você decidir</span></h2>
+    <hr class="rule">
+    <div class="faq-list" id="faqList">
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">
+          Preciso ter dinheiro guardado para fazer o curso?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Não. O curso é feito exatamente para quem ainda não começou — vamos construir o plano juntos, começando do que você já tem, mesmo que seja pouco.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">
+          Funciona para quem mora fora do Brasil ou não é residente?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <p>O conteúdo é educacional e os princípios se aplicam de forma geral, mas ele foi pensado com foco no contexto e nos produtos financeiros brasileiros.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">
+          Quanto tempo leva para terminar o curso?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <p>[SUBSTITUIR: carga horária/nº de aulas]. As aulas são curtas e o acesso é liberado para você assistir no seu ritmo, sem prazo de expiração.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">
+          Tem certificado?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <p>[SUBSTITUIR: informação sobre certificado, se houver].</p>
+        </div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">
+          E se eu não gostar do curso?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Você tem 7 dias de garantia a partir da compra. Se sentir que não é pra você, basta solicitar o reembolso — sem burocracia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER / COMPLIANCE ================= -->
+<footer>
+  <div class="wrap">
+    <hr class="rule">
+    <p class="assinatura">Gustavo Conti — Assessor de Investimentos vinculado ao BTG Pactual (Sacre Investimentos).</p>
+    <p class="disclaimer">Este é um conteúdo educacional. Rentabilidade passada não garante rentabilidade futura. Este material não constitui recomendação de investimento.</p>
+    <p class="disclaimer">© <span id="ano"></span> Gustavo Conti / Sacre Investimentos. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ================= CTA STICKY MOBILE ================= -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="#oferta" class="btn">Quero começar agora</a>
+</div>
+
+<!-- ================= COOKIE BAR ================= -->
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Aviso de cookies">
+  <span>Usamos cookies para melhorar sua experiência e personalizar anúncios. Ao continuar navegando, você concorda com isso.</span>
+  <button id="cookieAccept" type="button">Entendi</button>
+</div>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var answer = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.setAttribute('data-open','false');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.setAttribute('data-open','true');
+        btn.setAttribute('aria-expanded','true');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Sticky CTA appears after hero, hides near final offer section
+  var stickyCta = document.getElementById('stickyCta');
+  var oferta = document.getElementById('oferta');
+  var hero = document.querySelector('.hero');
+  var stickyObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.target === hero){
+        stickyCta.classList.toggle('is-visible', !entry.isIntersecting && !oferta.classList.contains('in-view'));
+      }
+    });
+  }, { threshold: 0.1 });
+  stickyObserver.observe(hero);
+
+  var ofertaObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ stickyCta.classList.remove('is-visible'); }
+      else if(window.scrollY > hero.offsetHeight){ stickyCta.classList.add('is-visible'); }
+    });
+  }, { threshold: 0.15 });
+  ofertaObserver.observe(oferta);
+
+  // Cookie bar
+  var cookieBar = document.getElementById('cookieBar');
+  if(!localStorage.getItem('cookieConsent')){
+    setTimeout(function(){ cookieBar.classList.add('is-visible'); }, 600);
+  }
+  document.getElementById('cookieAccept').addEventListener('click', function(){
+    localStorage.setItem('cookieConsent','1');
+    cookieBar.classList.remove('is-visible');
+  });
+</script>
+
+</body>
+</html>
